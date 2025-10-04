@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  hunyuan-text-to-image:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - SERVICE_MODE=text_to_image
+      - HF_HOME=/app/models
+      - TRANSFORMERS_CACHE=/app/models
+      - HF_TOKEN=${HF_TOKEN:-}
+    volumes:
+      - ./models:/app/models
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  hunyuan-image-understanding:
+    build: .
+    ports:
+      - "8001:8000"
+    environment:
+      - SERVICE_MODE=image_understanding
+      - HF_HOME=/app/models
+      - TRANSFORMERS_CACHE=/app/models
+      - HF_TOKEN=${HF_TOKEN:-}
+    volumes:
+      - ./models:/app/models
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

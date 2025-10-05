@@ -116,7 +116,7 @@ async def main():
     generated_files = []
 
     for i, example in enumerate(examples, 1):
-        print(f"\n{'='*15} 示例 {i} {'='*15}")
+        print(f"\n{'=' * 15} 示例 {i} {'=' * 15}")
         filename = await generate_via_websocket(**example)
         if filename:
             generated_files.append(filename)
@@ -126,7 +126,7 @@ async def main():
             await asyncio.sleep(2)
 
     # 总结
-    print(f"\n{'='*40}")
+    print(f"\n{'=' * 40}")
     print("🎉 WebSocket生成完成！")
     if generated_files:
         print(f"✅ 成功生成 {len(generated_files)} 张图片:")

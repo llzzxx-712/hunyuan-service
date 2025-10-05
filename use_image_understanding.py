@@ -168,10 +168,10 @@ async def test_direct_usage():
         ]
 
         for i, test_case in enumerate(test_cases, 1):
-            logger.info(f"\n{'='*50}")
+            logger.info(f"\n{'=' * 50}")
             logger.info(f"测试 {i}: {test_case['description']}")
             logger.info(f"提示词: {test_case['prompt']}")
-            logger.info(f"{'='*50}")
+            logger.info(f"{'=' * 50}")
 
             try:
                 result = await model_manager.understand_image(

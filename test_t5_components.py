@@ -327,7 +327,7 @@ async def main():
     total = len(tests)
 
     for test_name, test_func in tests:
-        logger.info(f"\n{'='*20} {test_name} {'='*20}")
+        logger.info(f"\n{'=' * 20} {test_name} {'=' * 20}")
         try:
             if asyncio.iscoroutinefunction(test_func):
                 success = await test_func()
@@ -342,7 +342,7 @@ async def main():
         except Exception as e:
             logger.error(f"❌ {test_name} FAILED with exception: {e}")
 
-    logger.info(f"\n{'='*60}")
+    logger.info(f"\n{'=' * 60}")
     logger.info(f"T5 Components Test Results: {passed}/{total} tests passed")
 
     if passed == total:

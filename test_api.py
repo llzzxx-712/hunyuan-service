@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """测试API功能"""
 
-
 import requests
 
 

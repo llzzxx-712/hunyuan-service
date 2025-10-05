@@ -27,14 +27,14 @@ def validate_service_mode(
 
 
 def get_text_to_image_mode(
-    current_mode: Annotated[ServiceMode, Depends(get_service_mode)]
+    current_mode: Annotated[ServiceMode, Depends(get_service_mode)],
 ) -> ServiceMode:
     """Validate service is in text-to-image mode."""
     return validate_service_mode(ServiceMode.TEXT_TO_IMAGE, current_mode)
 
 
 def get_image_understanding_mode(
-    current_mode: Annotated[ServiceMode, Depends(get_service_mode)]
+    current_mode: Annotated[ServiceMode, Depends(get_service_mode)],
 ) -> ServiceMode:
     """Validate service is in image understanding mode."""
     return validate_service_mode(ServiceMode.IMAGE_UNDERSTANDING, current_mode)

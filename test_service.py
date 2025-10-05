@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """测试服务是否正常运行"""
 
-
 import requests
 
 

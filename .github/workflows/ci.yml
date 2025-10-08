@@ -2,9 +2,9 @@ name: CI/CD Pipeline
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main, master, develop ]  # 支持master分支
   pull_request:
-    branches: [ main ]
+    branches: [ main, master ]
 
 jobs:
   test:
@@ -41,6 +41,8 @@ jobs:
         uv run pytest tests/ -v
 
     - name: Test configuration validation
+      env:
+        USE_PLACEHOLDER_MODELS: "true"
       run: |
         uv run python scripts/validate_config.py
 
@@ -60,8 +62,11 @@ jobs:
 
     - name: Test Docker image
       run: |
-        docker run --rm -d --name test-container -p 8000:8000 hunyuan-service:latest
-        sleep 10
+        docker run --rm -d --name test-container -p 8000:8000 \
+          -e USE_PLACEHOLDER_MODELS=true \
+          -e SERVICE_MODE=text_to_image \
+          hunyuan-service:latest
+        sleep 15
         curl -f http://localhost:8000/health || exit 1
         docker stop test-container
 
